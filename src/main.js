@@ -38,7 +38,7 @@ function abrir(p) {
   palco.replaceChildren(Object.assign(document.createElement('video'), { src: `assets/videos/${p.arquivo}.mp4`, poster: `assets/capas/${p.arquivo}.jpg`, controls: true, autoplay: true, playsInline: true }));
   janela.showModal(); lenis?.stop();
 }
-janela.addEventListener('close', () => { palco.replaceChildren(); lenis?.start(); });
+janela.addEventListener('close', () => { if (janela.open) return; palco.replaceChildren(); lenis?.start(); });
 janela.addEventListener('click', (e) => { if (e.target === janela) janela.close(); });
 $('#fechar').onclick = () => janela.close();
 $('#tocar-reel').onclick = () => abrir(reel);
