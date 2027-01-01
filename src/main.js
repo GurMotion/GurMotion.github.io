@@ -13,45 +13,38 @@ const suave = (t) => t * t * (3 - 2 * t);
 
 /* ---------- cartões dos projetos ---------- */
 const trilho = $('#trilho');
-projetos.forEach((p, i) => {
+const previa = (arq) => Object.assign(document.createElement('video'), { src: `assets/videos/previa-${arq}.mp4`, muted: true, loop: true, playsInline: true, preload: 'none', tabIndex: -1 });
+const ir = (v) => v.play().then(() => v.classList.add('on')).catch(() => {});
+const parar = (v) => { v.pause(); v.classList.remove('on'); };
+projetos.forEach((p) => {
   const li = document.createElement('li');
-  li.innerHTML = `<button class="cartao" type="button" style="--cor:${p.cor}">
-    <span class="quadro"></span>
+  li.innerHTML = `<button class="cartao" type="button">
+    <span class="quadro"><img src="assets/capas/${p.arquivo}.jpg" alt="" loading="lazy"></span>
     <span class="nome">${p.titulo}</span><span class="tipo">${p.tipo}</span><span class="nota">${p.nota}</span></button>`;
-  const q = $('.quadro', li), v0 = p.videos[0];
-  const img = new Image(); img.alt = ''; img.loading = 'lazy'; img.src = p.capa; img.onerror = () => img.remove(); q.append(img);
-  if (v0.previa) {
-    const v = Object.assign(document.createElement('video'), { src: v0.previa, muted: true, loop: true, playsInline: true, preload: 'none' });
-    q.append(v);
-    const ir = () => { v.play().then(() => v.classList.add('on')).catch(() => {}); }, parar = () => { v.pause(); v.classList.remove('on'); };
-    if (toque) new IntersectionObserver(([e]) => (e.intersectionRatio > 0.7 && !calmo ? ir() : parar()), { threshold: [0, 0.7] }).observe(q);
-    else { const b = $('button', li); b.addEventListener('pointerenter', ir); b.addEventListener('pointerleave', parar); b.addEventListener('focus', ir); b.addEventListener('blur', parar); }
+  const b = $('button', li), v = previa(p.arquivo); $('.quadro', li).append(v);
+  if (!calmo) {
+    if (toque) new IntersectionObserver(([e]) => (e.intersectionRatio > 0.7 ? ir(v) : parar(v)), { threshold: [0, 0.7] }).observe(b);
+    else { b.addEventListener('pointerenter', () => ir(v)); b.addEventListener('pointerleave', () => parar(v)); b.addEventListener('focus', () => ir(v)); b.addEventListener('blur', () => parar(v)); }
   }
-  $('button', li).addEventListener('click', () => abrir(p));
+  b.addEventListener('click', () => abrir(p));
   trilho.append(li);
 });
+trilho.insertAdjacentHTML('beforeend', '<li class="mais"><a class="botao" href="https://www.behance.net/gustavohgaspar" target="_blank" rel="noopener">Ver mais no Behance</a></li>');
 
 /* ---------- janela de vídeo ---------- */
 const janela = $('#janela'), palco = $('#palco');
-function tocar(p, i) {
-  const v = p.videos[i]; palco.replaceChildren();
-  if (v.arquivo) palco.append(Object.assign(document.createElement('video'), { src: v.arquivo, controls: true, autoplay: true, playsInline: true }));
-  else palco.append(Object.assign(document.createElement('iframe'), { src: `https://www-ccv.adobe.io/v1/player/ccv/${v.video}/embed?api_key=behance1&bgcolor=%23000`, allow: 'autoplay; fullscreen', title: p.titulo }));
-  $$('#partes button').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-}
 function abrir(p) {
-  $('#janela-titulo').textContent = p.titulo; $('#janela-link').href = p.link;
-  $('#partes').replaceChildren(...(p.videos.length > 1 ? p.videos.map((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `Vídeo ${i + 1}`; b.onclick = () => tocar(p, i); return b; }) : []));
-  janela.showModal(); lenis?.stop(); tocar(p, 0);
+  $('#janela-titulo').textContent = p.titulo;
+  palco.replaceChildren(Object.assign(document.createElement('video'), { src: `assets/videos/${p.arquivo}.mp4`, poster: `assets/capas/${p.arquivo}.jpg`, controls: true, autoplay: true, playsInline: true }));
+  janela.showModal(); lenis?.stop();
 }
 janela.addEventListener('close', () => { palco.replaceChildren(); lenis?.start(); });
 janela.addEventListener('click', (e) => { if (e.target === janela) janela.close(); });
 $('#fechar').onclick = () => janela.close();
 $('#tocar-reel').onclick = () => abrir(reel);
-if (reel.videos[0].previa) {
-  const v = Object.assign(document.createElement('video'), { src: reel.videos[0].previa, muted: true, loop: true, playsInline: true, preload: 'metadata' });
-  $('#tocar-reel .tela').append(v);
-  new IntersectionObserver(([e]) => (e.isIntersecting && !calmo ? v.play().catch(() => {}) : v.pause())).observe(v);
+if (!calmo) {
+  const v = previa(reel.arquivo); $('#tocar-reel .tela').append(v);
+  new IntersectionObserver(([e]) => (e.isIntersecting ? ir(v) : parar(v))).observe($('#tocar-reel'));
 }
 
 /* ---------- pedido de orçamento ---------- */
@@ -136,6 +129,7 @@ function calcular(y) {
   pose.ex = mix(A.ex || 0, B.ex || 0, s);
   pose.corte = mix(A.corte || 0, B.corte || 0, lim(t * 1.6 - 0.3)) * corte.v;
   pose.claro = mix(a.claro || 0, (b || a).claro || 0, suave(lim(t * 2 - 0.6)));
+  pose.baixo = mix(a.id === 'trabalhos' ? 1 : 0, (b || a).id === 'trabalhos' ? 1 : 0, s);
   pose.rolagem = y / vh;
   // transição em círculo, subindo da agulha
   const pr = y / maxRol;
@@ -148,7 +142,7 @@ function calcular(y) {
     document.documentElement.classList.toggle('claro', !!caps[ativo].claro);
   }
   agulha.style.left = `${pr * 100}%`;
-  const q24 = Math.round(pr * 32 * 24); tempo.textContent = `00:${String(Math.floor(q24 / 24)).padStart(2, '0')}:${String(q24 % 24).padStart(2, '0')}`;
+  const q24 = Math.round(pr * 29 * 24); tempo.textContent = `00:${String(Math.floor(q24 / 24)).padStart(2, '0')}:${String(q24 % 24).padStart(2, '0')}`;
   if (sobra) trilho.style.transform = `translate3d(${-lim((y - secT.offsetTop) / sobra) * sobra}px,0,0)`;
 }
 

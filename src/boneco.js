@@ -134,8 +134,9 @@ export function criarBoneco(canvas, { leve }) {
         let y = (u.y + pose.rolagem * u.v * 0.5 + 1.2) % 2.4; if (y < 0) y += 2.4; y -= 1.2;
         m.position.set((u.x * meiaL + olhar.x * 0.15 * u.v) * alc * 1.05, y * meiaA * alc, u.z);
         // longe do texto: menores à esquerda no computador e abaixo do topo no celular
-        const livre = leve ? Math.min(1, Math.max(0, y * 2.2 - 0.25)) : Math.min(1, Math.max(0.0, (u.x + 0.12) * 3.2));
-        m.scale.setScalar(Math.max(0.0001, u.t * livre));
+        const livre = leve ? Math.min(1, Math.max(0, y * 2.6 - 1.05)) : Math.min(1, Math.max(0.0, (u.x + 0.12) * 3.2));
+        const sob = 1 - (pose.baixo || 0) * (y < 0.25 ? 1 : 0); // não cobre as legendas dos trabalhos
+        m.scale.setScalar(Math.max(0.0001, u.t * livre * sob));
         m.rotation.set(u.r + t * u.v * 0.5, u.r * 2 + t * u.v * 0.4, u.r);
       }
 
