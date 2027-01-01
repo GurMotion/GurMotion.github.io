@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gur Motion | Motion design, edição de vídeo e IA</title>
+<meta name="description" content="Motion design, edição de vídeo e IA para marcas. Veja os trabalhos e peça um orçamento pelo WhatsApp.">
+<meta name="theme-color" content="#140c2b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gur Motion: suas ideias em movimento">
+<meta property="og:description" content="Motion design, edição de vídeo e IA para marcas.">
+<meta property="og:url" content="https://gurmotion.github.io/">
+<meta property="og:image" content="https://gurmotion.github.io/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="assets/app.js"></script>
+</head>
+<body>
+<div id="abertura" aria-hidden="true">
+  <svg viewBox="-150 -140 300 290" width="220">
+    <path d="M-90-82q32-26 64 0M26-82q32-26 64 0" class="tr"/>
+    <rect x="-91" y="-60" width="66" height="15" rx="7.5"/><rect x="25" y="-60" width="66" height="15" rx="7.5"/>
+    <rect x="-62" y="-60" width="17" height="48" rx="8"/><rect x="54" y="-60" width="17" height="48" rx="8"/>
+    <path d="M0 30C8 24 17 14 33 14 61 14 69 46 94 30 93 62 72 79 46 79 24 79 8 70 0 60-8 70-24 79-46 79-72 79-93 62-94 30-69 46-61 14-33 14-17 14-8 24 0 30Z"/>
+  </svg>
+</div>
+<div id="fundo"></div><div id="cortina"></div>
+<canvas id="cena" aria-hidden="true"></canvas>
+
+<header>
+  <a href="#inicio" class="marca">Gur Motion</a>
+  <a href="#contato" class="botao pequeno">Pedir orçamento</a>
+</header>
+
+<main>
+  <section id="inicio">
+    <div class="texto">
+      <h1 data-letras>Transformo suas ideias em movimento</h1>
+      <p class="sub">Motion design, edição de vídeo e IA para marcas que querem ser lembradas.</p>
+      <p class="acoes"><a class="botao" href="#contato">Pedir orçamento</a><a class="linha" href="#trabalhos">Ver trabalhos</a></p>
+    </div>
+  </section>
+
+  <section id="reel">
+    <div class="fixo">
+      <div class="texto">
+        <h2 data-letras>30 segundos podem mudar a sua marca</h2>
+        <p>A primeira impressão é a que fica. Este é o meu showreel: 32 segundos.</p>
+      </div>
+      <button id="tocar-reel" type="button" aria-label="Assistir ao showreel">
+        <span class="tela"><img src="https://mir-s3-cdn-cf.behance.net/projects/max_808/55f9ec239614449.Y3JvcCw2MzQsNDk2LDc4OSwzMzk.png" alt="" onerror="this.remove()"></span>
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg></span>
+      </button>
+    </div>
+  </section>
+
+  <section id="trabalhos">
+    <div class="fixo">
+      <div class="cabeca"><h2 data-letras>Trabalhos</h2></div>
+      <div id="pista"><ul id="trilho"></ul></div>
+    </div>
+  </section>
+
+  <section id="ia">
+    <div class="texto">
+      <h2 data-letras>Este site foi feito com IA</h2>
+      <p>A ideia e o boneco são meus. A IA foi a ferramenta para colocar tudo em pé.</p>
+      <ol>
+        <li><b>O começo</b> “Vamos fazer um site para o meu portfólio.” Foi assim que a conversa começou.</li>
+        <li><b>A ideia</b> O boneco de bigode já aparecia nos meus vídeos. Aqui ele virou o protagonista.</li>
+        <li><b>A direção</b> Eu escolhi o caminho, decidi com quem o site fala e ajustei os textos.</li>
+        <li><b>A construção</b> Cada peça do boneco foi modelada em código, com IA. Arraste a bolinha e veja por dentro.</li>
+      </ol>
+    </div>
+    <div class="controle">
+      <span>Malha</span>
+      <input id="corte" type="range" min="0" max="100" value="50" aria-label="Comparar a malha 3D com o resultado final">
+      <span>Final</span>
+    </div>
+  </section>
+
+  <section id="servicos">
+    <div class="texto">
+      <h2 data-letras>Não é só estética</h2>
+      <dl>
+        <div><dt>Motion design</dt><dd>Logos animados, vinhetas e peças que explicam a sua marca em poucos segundos.</dd></div>
+        <div><dt>Edição de vídeo</dt><dd>Ritmo, texto em tela e efeitos para redes sociais e apresentações.</dd></div>
+        <div><dt>IA criativa</dt><dd>Visuais e sites criados com IA, com direção de quem entende de movimento.</dd></div>
+      </dl>
+      <p class="bio">Sou o Gur, motion designer no Brasil. Estudei no Senac e na Layer Lemonade, e o resto veio praticando, errando e criando.</p>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="texto">
+      <h2 data-letras>Bora fazer a sua marca se mexer?</h2>
+      <form id="orcamento" onsubmit="return false">
+        <fieldset><legend>Preciso de</legend>
+          <label><input type="radio" name="o" value="uma animação de logo" checked><span>Animação de logo</span></label>
+          <label><input type="radio" name="o" value="um vídeo em motion para redes sociais"><span>Motion para redes</span></label>
+          <label><input type="radio" name="o" value="edição de vídeo"><span>Edição de vídeo</span></label>
+          <label><input type="radio" name="o" value="um projeto com IA"><span>Projeto com IA</span></label>
+        </fieldset>
+        <fieldset><legend>Prazo</legend>
+          <label><input type="radio" name="p" value="sem pressa" checked><span>Sem pressa</span></label>
+          <label><input type="radio" name="p" value="este mês"><span>Este mês</span></label>
+          <label><input type="radio" name="p" value="o quanto antes"><span>O quanto antes</span></label>
+        </fieldset>
+        <p id="recado" aria-live="polite"></p>
+        <a id="zap" class="botao" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+      </form>
+      <p class="redes"><a id="email"></a><a href="https://www.instagram.com/the.gur_motion/" target="_blank" rel="noopener">Instagram</a><a href="https://www.behance.net/gustavohgaspar" target="_blank" rel="noopener">Behance</a></p>
+    </div>
+  </section>
+</main>
+
+<nav id="regua" aria-label="Capítulos">
+  <span id="tempo" aria-hidden="true">00:00:00</span>
+  <div id="camadas">
+    <a href="#inicio">Início</a><a href="#reel">Showreel</a><a href="#trabalhos">Trabalhos</a><a href="#ia">Feito com IA</a><a href="#servicos">Serviços</a><a href="#contato">Contato</a>
+    <i id="agulha" aria-hidden="true"></i>
+  </div>
+</nav>
+
+<dialog id="janela" aria-labelledby="janela-titulo" data-lenis-prevent>
+  <div class="topo"><h3 id="janela-titulo"></h3><button id="fechar" type="button">Fechar</button></div>
+  <div id="palco"></div>
+  <div class="base"><div id="partes"></div><a id="janela-link" target="_blank" rel="noopener">Ver no Behance</a></div>
+</dialog>
+</body>
+</html>
